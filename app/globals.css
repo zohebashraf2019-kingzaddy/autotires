@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-jet: #090909;
+  --color-racing: #d71920;
+  --color-racing-deep: #a90f16;
+  --color-graphite: #252525;
+  --color-metal: #a5a9ad;
+  --color-wall: #ece9e6;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 7rem; background: var(--color-jet); }
+  body { @apply bg-jet font-sans text-white antialiased; overflow-x: clip; }
+  @media (max-width: 767px) { body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); } }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; }
+  h1, h2 { text-transform: uppercase; line-height: 0.92; letter-spacing: -0.005em; }
+  h3 { line-height: 1.1; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .on-light :focus-visible { outline-color: var(--color-jet); }
+  button, [role="button"], label:has(input), select, summary { cursor: pointer; }
+  ::selection { background: var(--color-racing); color: #fff; }
+  dialog { margin: 0; max-width: none; max-height: none; }
+}
+
+@utility shell { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: 1.25rem; @media (min-width: 48rem) { padding-inline: 2.5rem; } }
+@utility h-section { font-size: clamp(2.6rem, 6.2vw, 5rem); }
+
+@layer components {
+  /* Slanted like the stripes in the shop's logo */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 px-7 py-3 text-center font-display text-xl font-semibold leading-none transition-colors duration-150;
+    clip-path: polygon(0.8rem 0, 100% 0, calc(100% - 0.8rem) 100%, 0 100%);
+  }
+  .btn:focus-visible { outline-offset: -5px; }
+  .btn-red { @apply bg-racing text-white hover:bg-racing-deep; }
+  .btn-white { @apply bg-white text-jet hover:bg-metal; }
+  .btn-white:focus-visible { outline-color: var(--color-jet); }
+  .btn-dark { @apply bg-jet text-white hover:bg-graphite; }
+  .on-light .btn-dark:focus-visible, .on-light .btn-red:focus-visible { outline-color: #fff; }
+  .btn-ghost { @apply bg-white/14 text-white hover:bg-white/25; }
+  .btn[disabled] { @apply cursor-not-allowed opacity-60; }
+
+  .field { @apply block w-full min-h-12 border border-white/30 bg-jet px-3.5 py-2.5 text-base text-white placeholder:text-metal/80; border-radius: 2px; }
+  .field:hover { border-color: rgb(255 255 255 / 0.55); }
+  .field:focus-visible { outline: 3px solid #fff; outline-offset: 0; }
+  .field[aria-invalid="true"] { border-color: #ff6b70; box-shadow: inset 0 0 0 1px #ff6b70; }
+  .field-label { @apply mb-1.5 block text-sm font-medium text-white; }
+  .err { @apply mt-1.5 text-sm font-medium text-[#ff8d91]; }
+
+  /* Selectable option */
+  .pick { @apply relative flex min-h-11 items-center justify-center border border-white/30 px-4 py-2 text-center text-[0.95rem] transition-colors hover:border-white; border-radius: 2px; }
+  .pick:has(input:checked) { @apply border-racing bg-racing font-medium text-white; }
+  .pick:has(input:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+  .pick input { @apply absolute inset-0 cursor-pointer opacity-0; }
+
+  .tab { @apply min-h-11 border-b-3 border-transparent px-1 py-2 font-display text-xl font-semibold opacity-75 transition hover:opacity-100; }
+  .tab[aria-pressed="true"], .tab[aria-selected="true"] { @apply border-racing opacity-100; }
+
+  .link { @apply underline decoration-racing decoration-2 underline-offset-4 hover:decoration-current; }
+
+  .carbon {
+    background-color: #0d0d0d;
+    background-image:
+      linear-gradient(45deg, #151515 25%, transparent 25%, transparent 75%, #151515 75%),
+      linear-gradient(45deg, #151515 25%, transparent 25%, transparent 75%, #151515 75%);
+    background-size: 6px 6px; background-position: 0 0, 3px 3px;
+  }
+  /* The showroom floor */
+  .checker {
+    height: 4rem;
+    background: conic-gradient(#fff 25%, #090909 0 50%, #fff 0 75%, #090909 0) 50% 0 / 4rem 4rem;
+  }
+  .stripes { background: repeating-linear-gradient(115deg, var(--color-racing) 0 0.7rem, transparent 0.7rem 1.1rem); }
+
+  /* ---- Service bays ---- */
+  .bay-open { @apply relative block aspect-[4/3] overflow-hidden bg-jet; box-shadow: inset 0 0 0 1px #0006; }
+  .bay-open img { transition: scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .door {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(#0000 calc(100% - 7px), #1a1a1a 0),
+      repeating-linear-gradient(#c5c8cb 0 1.35rem, #aeb2b6 1.35rem 1.5rem, #7d8185 1.5rem 1.6rem);
+    transform: translateY(-44%);
+    transition: transform 0.65s cubic-bezier(0.3, 0.8, 0.3, 1);
+    box-shadow: 0 10px 24px #000a;
+  }
+  .door-windows { position: absolute; inset: auto 9% 32%; height: 14%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: #8b8f93; padding: 4px; }
+  .door-windows i { background: linear-gradient(115deg, #22262a 40%, #4a5157 41% 54%, #22262a 55%); }
+  .bay:is(:hover, :focus-visible) .door, .bay.is-open .door { transform: translateY(-88%); }
+  .bay:hover .bay-open img { scale: 1.04; }
+  .bay-icon { transition: rotate 0.65s; }
+  .bay:is(:hover, :focus-visible) .bay-icon { rotate: 20deg; }
+
+  .tread { background: repeating-conic-gradient(#0c0c0c 0 2.2deg, #242424 2.2deg 5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

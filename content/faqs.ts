@@ -1,0 +1,21 @@
+import type { L } from "@/lib/i18n";
+import { site } from "@/lib/site";
+const l = (en: string, es: string): L => ({ en, es });
+const p = site.phone;
+
+export const faqs: { q: L; a: L }[] = [
+  { q: l("Do you sell new tires?", "¿Venden llantas nuevas?"), a: l("Yes. Send your vehicle or tire size through the tire finder and the shop will reply with options.", "Sí. Envíe su vehículo o la medida en el buscador de llantas y el taller le responderá con opciones.") },
+  { q: l("Can you repair a flat tire?", "¿Reparan llantas ponchadas?"), a: l("Yes, when the damage is repairable. Location and size matter, and sidewall damage generally means replacement. The shop will check it and tell you.", "Sí, cuando el daño se puede reparar. Importan el lugar y el tamaño, y un daño en el costado generalmente requiere cambiarla. El taller la revisa y le dice.") },
+  { q: l("Do you offer wheel alignment?", "¿Hacen alineación?"), a: l("Yes. Come in if the vehicle pulls to one side, the steering wheel sits off-center or your tires are wearing unevenly.", "Sí. Venga si el vehículo se va hacia un lado, el volante queda chueco o las llantas se gastan disparejo.") },
+  { q: l("Can I purchase custom wheels?", "¿Puedo comprar rines personalizados?"), a: l("Yes. There are custom wheels on display in the showroom. Tell us what you drive and the look you want, and we'll confirm what fits.", "Sí. Hay rines en exhibición en la sala. Díganos qué maneja y el estilo que quiere, y confirmamos cuáles le quedan.") },
+  { q: l("Do you install lift kits?", "¿Instalan lift kits?"), a: l("Lift kits are one of our services. Request a consultation with your exact vehicle so the shop can confirm options.", "Los lift kits son uno de nuestros servicios. Pida una consulta con su vehículo exacto para que el taller confirme las opciones.") },
+  { q: l("Do you offer brake repairs?", "¿Reparan frenos?"), a: l("Yes, including inspections, pads, rotors and brake system repairs. If the pedal sinks or you hear grinding, call before driving it.", "Sí, incluye inspección, balatas, discos y reparación del sistema. Si el pedal se hunde o escucha metal con metal, llame antes de manejarlo.") },
+  { q: l("Can you diagnose a check engine light?", "¿Diagnostican la luz check engine?"), a: l("Yes. If the light is flashing, avoid driving the vehicle and call the shop first.", "Sí. Si la luz parpadea, evite manejar el vehículo y llame primero al taller.") },
+  { q: l("Do you offer oil changes?", "¿Hacen cambio de aceite?"), a: l("Yes, along with engine and cabin air filters and routine maintenance.", "Sí, además de filtros de aire del motor y de cabina, y mantenimiento de rutina.") },
+  { q: l("Do you service trucks and SUVs?", "¿Atienden camionetas y SUVs?"), a: l(`Yes, we work on cars, trucks and SUVs. For heavy-duty or commercial vehicles, call ${p} to check first.`, `Sí, atendemos autos, camionetas y SUVs. Para vehículos pesados o comerciales, llame al ${p} para confirmar.`) },
+  { q: l("Do you offer payment options?", "¿Tienen opciones de pago?"), a: l("Ask the shop what's available for your purchase. Lease-to-own is offered through Acima, a third-party provider with its own terms and approval process.", "Pregunte qué hay disponible para su compra. El arrendamiento con opción a compra es a través de Acima, un proveedor externo con sus propios términos y proceso de aprobación.") },
+  { q: l("Do I need an appointment?", "¿Necesito cita?"), a: l(`Call ${p} to ask about today's wait and whether your job should be scheduled.`, `Llame al ${p} para preguntar por la espera de hoy y si conviene agendar su trabajo.`) },
+  { q: l("How can I request a quote?", "¿Cómo pido una cotización?"), a: l(`Use the quote builder on this site, call ${p} or stop by the shop.`, `Use el formulario de cotización de este sitio, llame al ${p} o visite el taller.`) },
+  { q: l("Where are you located?", "¿Dónde están?"), a: l("1120 Kietzke Ln, Reno, NV 89502. Look for the red building.", "1120 Kietzke Ln, Reno, NV 89502. Busque el edificio rojo.") },
+  { q: l("What are your business hours?", "¿Cuál es su horario?"), a: l("Monday through Saturday, 8 AM to 5 PM. Closed Sunday. Hours can change around holidays, so call before a special trip.", "Lunes a sábado, 8 AM a 5 PM. Cerrado el domingo. El horario puede cambiar en días festivos, así que llame antes de venir.") },
+];
