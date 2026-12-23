@@ -4,6 +4,7 @@ import { href, type Lang } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { ui } from "@/content/ui";
 import { services } from "@/content/services";
+import { HomeLink } from "./HomeLink";
 import { Out } from "./ui";
 import { Year } from "./Year";
 
@@ -15,7 +16,7 @@ export function Footer({ lang }: { lang: Lang }) {
     <footer className="carbon border-t-6 border-racing">
       <div className="shell grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1fr_1.1fr]">
         <div>
-          <Image src="/images/logo.png" alt={site.name} width={1200} height={410} sizes="360px" className="h-auto w-full max-w-90" />
+          <HomeLink lang={lang} label={`${site.name}, ${t.nav.home}`} className="inline-block"><Image src="/images/logo-full.png" alt="" width={1200} height={410} sizes="360px" className="pointer-events-none h-auto w-full max-w-90" /></HomeLink>
           <p className="mt-6 max-w-sm leading-relaxed text-white/85">{t.footer.blurb}</p>
           {site.approvals.spanishSpoken && <p lang="es" className="mt-3 font-display text-2xl font-semibold">Se habla español</p>}
         </div>

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -7,7 +7,12 @@ import { Clock, MapPin, Menu, Phone, Star, X } from "lucide-react";
 import { barePath, href, type Lang } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { ui } from "@/content/ui";
+import { HomeLink } from "./HomeLink";
 import { CallBtn, DirectionsBtn, Facebook, Out, QuoteBtn } from "./ui";
+
+function Go({ p, lang, onClick, ...rest }: { p: string; lang: Lang; onClick?: () => void; className?: string; "aria-current"?: "page"; children: ReactNode }) {
+  return p === "/" ? <HomeLink lang={lang} onNavigate={onClick} className={rest.className}>{rest.children}</HomeLink> : <Link href={href(lang, p)} onClick={onClick} {...rest} />;
+}
 
 export function Header({ lang }: { lang: Lang }) {
   const t = ui[lang];
@@ -46,17 +51,17 @@ export function Header({ lang }: { lang: Lang }) {
       </div>
       <header className="sticky top-0 z-40 border-b border-white/15 bg-jet">
         <div className="shell flex h-18 items-center gap-6 md:h-20">
-          <Link href={href(lang, "/")} className="shrink-0" aria-label={`${site.name}, ${t.nav.home}`}>
-            <Image src="/images/logo-compact.png" alt="" width={900} height={307} preload sizes="200px" className="h-13 w-auto md:h-15" />
-          </Link>
+          <HomeLink lang={lang} label={`${site.name}, ${t.nav.home}`} className="flex h-full shrink-0 items-center">
+            <Image src="/images/logo-header.png" alt="" width={900} height={307} preload sizes="200px" className="pointer-events-none h-13 w-auto md:h-15" />
+          </HomeLink>
           <nav aria-label={t.nav.main} className="ml-auto hidden xl:block">
             <ul className="flex items-center gap-x-5">
               {nav.map(([p, n]) => (
                 <li key={p}>
-                  <Link href={href(lang, p)} aria-current={active(p) ? "page" : undefined}
+                  <Go p={p} lang={lang} aria-current={active(p) ? "page" : undefined}
                     className="block border-b-3 border-transparent py-2 font-display text-[1.15rem] font-semibold whitespace-nowrap text-white/85 hover:text-white aria-[current=page]:border-racing aria-[current=page]:text-white">
                     {n}
-                  </Link>
+                  </Go>
                 </li>
               ))}
             </ul>
@@ -73,15 +78,15 @@ export function Header({ lang }: { lang: Lang }) {
         className="fixed inset-y-0 right-0 left-auto h-dvh w-[min(24rem,92vw)] translate-x-full overflow-y-auto border-l-6 border-racing bg-jet text-white transition-transform duration-300 backdrop:bg-black/70 open:translate-x-0 starting:open:translate-x-full">
         <div className="flex min-h-full flex-col p-6">
           <div className="flex items-center justify-between">
-            <Image src="/images/logo-compact.png" alt="" width={900} height={307} sizes="160px" className="h-12 w-auto" />
+            <HomeLink lang={lang} label={`${site.name}, ${t.nav.home}`} onNavigate={close} className="block"><Image src="/images/logo-header.png" alt="" width={900} height={307} sizes="160px" className="pointer-events-none h-12 w-auto" /></HomeLink>
             <button type="button" onClick={close} className="grid size-12 place-items-center"><X aria-hidden className="size-7" /><span className="sr-only">{t.nav.close}</span></button>
           </div>
           <nav aria-label={t.nav.menu} className="mt-5">
             <ul className="divide-y divide-white/15 border-y border-white/15">
               {[...nav, ["/faq", t.nav.faq]].map(([p, n]) => (
                 <li key={p}>
-                  <Link href={href(lang, p)} onClick={close} aria-current={active(p) ? "page" : undefined}
-                    className="flex min-h-12 items-center font-display text-2xl font-semibold aria-[current=page]:border-l-6 aria-[current=page]:border-racing aria-[current=page]:pl-3">{n}</Link>
+                  <Go p={p} lang={lang} onClick={close} aria-current={active(p) ? "page" : undefined}
+                    className="flex min-h-12 items-center font-display text-2xl font-semibold aria-[current=page]:border-l-6 aria-[current=page]:border-racing aria-[current=page]:pl-3">{n}</Go>
                 </li>
               ))}
             </ul>

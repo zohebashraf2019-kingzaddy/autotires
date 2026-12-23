@@ -30,7 +30,7 @@ export const businessLd = {
   "@type": ["AutoRepair", "TireShop", "LocalBusiness"],
   "@id": `${siteUrl}/#business`,
   name: site.name, url: siteUrl, telephone: site.phoneE164,
-  image: `${siteUrl}/images/bays.jpg`, logo: `${siteUrl}/images/logo.png`,
+  image: `${siteUrl}/images/bays.jpg`, logo: `${siteUrl}/images/logo-full.png`,
   address: { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.state, postalCode: site.address.zip, addressCountry: "US" },
   areaServed: ["Reno, NV", "Sparks, NV"],
   hasMap: site.links.maps, sameAs: [site.links.facebook, site.links.carfax],
