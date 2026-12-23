@@ -28,7 +28,7 @@ export const gallery: Media[] = [
   { type: "image", src: "/images/bays.jpg", w: 2200, h: 1243, cat: ["shop", "repairs"], alt: l("Service bays along the red building, one with a vehicle on the lift", "Talleres del edificio rojo, uno con un vehículo en el elevador") },
   { type: "image", src: "/images/wall-gold.jpg", w: 1932, h: 2529, cat: ["wheels"], alt: l("Showroom wall with gold, chrome and black wheels", "Pared con rines dorados, cromados y negros") },
   { type: "video", src: "/video/showroom.mp4", poster: "/images/showroom-poster.jpg", w: 1280, h: 720, cat: ["shop", "wheels"], alt: l("A walk past the showroom wheel wall and checkered floor", "Recorrido por la pared de rines y el piso a cuadros") },
-  { type: "image", src: "/images/sign.jpg", w: 2200, h: 1807, cat: ["shop"], alt: l("The Auto Tires and Service street sign", "El letrero de Auto Tires and Service") },
+  { type: "image", src: "/images/street-sign.jpg", w: 2200, h: 1650, cat: ["shop"], alt: l("The Auto Tires and Service street sign", "El letrero de Auto Tires and Service") },
   { type: "image", src: "/images/rack-gold.jpg", w: 2200, h: 1825, cat: ["wheels"], alt: l("Bronze wheel glowing in the window display", "Rin color bronce iluminado en la ventana") },
   { type: "video", src: "/video/service-bays.mp4", poster: "/images/service-bays-poster.jpg", w: 720, h: 1280, cat: ["shop", "repairs"], alt: l("A look along the service bays to a vehicle on the lift", "Vista de los talleres hasta un vehículo elevado") },
   { type: "image", src: "/images/lift-closeup.jpg", w: 1080, h: 960, cat: ["repairs"], alt: l("Vehicle raised on the red scissor lift", "Vehículo elevado en el elevador rojo") },

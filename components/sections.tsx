@@ -28,10 +28,13 @@ export function Why({ lang }: { lang: Lang }) {
   const t = ui[lang].why;
   return (
     <section className="bg-jet">
-      <div className="relative h-[46vw] max-h-130 min-h-64 overflow-hidden"><Image src="/images/canopy.jpg" alt={lang === "es" ? "El techo rojo del taller en Kietzke Lane" : "The shop's red canopy on Kietzke Lane"} fill sizes="100vw" className="object-cover object-[50%_35%]" /></div>
-      <div className="shell grid gap-x-16 gap-y-10 py-20 lg:grid-cols-[1fr_1.25fr] lg:py-28">
-        <div><h2 className="h-section">{t.h}</h2><p className="mt-6 max-w-md text-lg leading-relaxed text-white/85">{t.p}</p></div>
-        <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+      <div className="grid lg:grid-cols-2 lg:items-center">
+        {/* Natural 4:3 shape, never cropped, so the whole sign stays readable. */}
+        <Image src="/images/street-sign.jpg" alt={lang === "es" ? "Letrero de Auto Tires and Service con el teléfono 775.360.6808" : "Auto Tires and Service street sign with phone number 775.360.6808"} width={2200} height={1650} sizes="(min-width:64rem) 50vw, 100vw" className="h-auto w-full" />
+        <div className="px-5 pt-14 md:px-10 lg:py-14 lg:pl-16"><h2 className="text-[clamp(3.2rem,6.6vw,6.5rem)] leading-[0.86]">{t.h}</h2><p className="mt-6 max-w-lg text-lg leading-relaxed text-white/85">{t.p}</p></div>
+      </div>
+      <div className="shell py-16 lg:py-20">
+        <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {t.items.map(([h, p]) => <div key={h} className="border-l-4 border-racing pl-5"><dt className="font-display text-2xl leading-tight font-bold">{h}</dt><dd className="mt-1.5 leading-relaxed text-white/80">{p}</dd></div>)}
         </dl>
       </div>
